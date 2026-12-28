@@ -1,10 +1,11 @@
 const $ = (id) => document.getElementById(id);
 const crea = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
 
-const videos = DATOS.trailers.filter((t) => /^[\w-]{11}$/.test(t.youtube || ""));
+const videos = DATOS.trailers.filter((t) => /^[\w-]{11}$/.test(t.youtube || "") || /^video\/[\w-]+\.mp4$/.test(t.archivo || ""));
 if (videos.length) $("lista-trailers").replaceChildren(...videos.map((t) => {
-  const caja = crea("div", "trailer"), v = crea("iframe");
-  v.src = "https://www.youtube-nocookie.com/embed/" + t.youtube; v.title = t.titulo || "Tráiler de Carga Gris"; v.loading = "lazy"; v.allowFullscreen = true; v.referrerPolicy = "strict-origin-when-cross-origin";
+  const caja = crea("div", "trailer"), v = crea(t.archivo ? "video" : "iframe");
+  if (t.archivo) { v.src = t.archivo; v.controls = true; v.preload = "none"; v.playsInline = true; v.poster = t.imagen || ""; v.setAttribute("aria-label", t.titulo || "Tráiler de Carga Gris"); }
+  else { v.src = "https://www.youtube-nocookie.com/embed/" + t.youtube; v.title = t.titulo || "Tráiler de Carga Gris"; v.loading = "lazy"; v.allowFullscreen = true; v.referrerPolicy = "strict-origin-when-cross-origin"; }
   caja.append(v, crea("h3", "", t.titulo)); return caja;
 }));
 
