@@ -8,8 +8,8 @@ const DATOS = {
     { titulo: "Tráiler de la versión 0.4", archivo: "video/trailer-04.mp4", imagen: "img/trailer-04.jpg" },
   ],
 
-  // DEMO: cuando esté lista para todo el mundo, pon el enlace de descarga entre las comillas.
-  demo: { version: "0.4", enlace: "", peso: "" },
+  // DEMO: el enlace de descarga del ZIP y lo que pesa.
+  demo: { version: "0.4", enlace: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.4/CargaGris_Demo_0.4.zip", peso: "1,4 GB" },
 
   // Repositorio donde llegan las reseñas. Solo se ven las que tengan la etiqueta "publicada".
   repositorio: "Rainelortiz98-netizen/carga-gris",

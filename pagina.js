@@ -11,7 +11,7 @@ if (videos.length) $("lista-trailers").replaceChildren(...videos.map((t) => {
 
 if (/^https:\/\//.test(DATOS.demo.enlace)) {
   const b = $("demo-boton"); b.href = DATOS.demo.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = "Descargar la demo";
-  $("demo-texto").textContent = "Versión " + DATOS.demo.version + (DATOS.demo.peso ? ", " + DATOS.demo.peso : "") + ". Extrae el ZIP entero antes de abrir el juego.";
+  $("demo-nota").textContent = "Versión " + DATOS.demo.version + (DATOS.demo.peso ? ", " + DATOS.demo.peso : "") + ". Extrae el ZIP entero antes de abrir CenizaCero.exe. Windows puede avisar de que no reconoce la aplicación, porque no está firmada.";
 }
 
 // Reseñas: solo las que tienen la etiqueta "publicada". Se escriben como texto, nunca como código.
