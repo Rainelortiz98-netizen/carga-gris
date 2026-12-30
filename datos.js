@@ -13,7 +13,7 @@ const DATOS = {
   demo: { version: "0.4", enlace: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.4/CargaGris_Demo_0.4.zip", peso: "1,4 GB" },
 
   // JUEGO COMPLETO: precio y enlace de la tienda. Sin enlace, el botón dice "A la venta muy pronto".
-  completo: { precio: "$11.99", nota: "Precio de lanzamiento, en dólares", enlace: "" },
+  completo: { precio: "$11.99", nota: "Precio de lanzamiento, en dólares. Después costará $25.99", enlace: "" },
 
   // Repositorio donde llegan las reseñas. Solo se ven las que tengan la etiqueta "publicada".
   repositorio: "Rainelortiz98-netizen/carga-gris",
