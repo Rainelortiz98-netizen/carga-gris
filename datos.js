@@ -15,6 +15,14 @@ const DATOS = {
   // JUEGO COMPLETO: precio y enlace de la tienda. Sin enlace, el botón dice "Próximamente".
   completo: { precio: "$14.99", nota: "Próximamente. Precio de lanzamiento, en dólares", enlace: "" },
 
+  // RESEÑAS REALES ya aprobadas, buenas y malas. Una por línea, sin cambiar lo que escribió la persona:
+  // { nombre: "Apodo", nota: 4, texto: "Lo que escribió", fecha: "2027-01-05" },
+  resenas: [
+  ],
+
+  // FORMULARIO: código que da FormSubmit. Mientras esté vacío, las reseñas se envían por GitHub.
+  formulario: "",
+
   // Repositorio donde llegan las reseñas. Solo se ven las que tengan la etiqueta "publicada".
   repositorio: "Rainelortiz98-netizen/carga-gris",
 };

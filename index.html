@@ -50,13 +50,18 @@
     <dl><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd><dt>Gráfica</dt><dd>Compatible con DirectX 12. La demo se probó en una GTX 1660 Super</dd><dt>Jugadores</dt><dd>Uno, o dos online con Steam abierto</dd><dt>Idiomas</dt><dd>Español e inglés</dd><dt>Contenido</dt><dd>Violencia con armas y contrabando. Para adultos</dd></dl>
   </div></section>
 
-  <section id="resenas"><h2>Reseñas</h2><div id="lista-resenas"><p class="vacio">Todavía no hay reseñas. La tuya puede ser la primera.</p></div>
-    <form id="form-resena"><h3>Escribe la tuya</h3>
-      <label>Tu nombre o apodo<input name="nombre" maxlength="40" required autocomplete="off"></label>
-      <fieldset><legend>Nota</legend><label><input type="radio" name="nota" value="1" required>1</label><label><input type="radio" name="nota" value="2">2</label><label><input type="radio" name="nota" value="3">3</label><label><input type="radio" name="nota" value="4">4</label><label><input type="radio" name="nota" value="5">5</label></fieldset>
-      <label>Qué te ha parecido<textarea name="texto" rows="4" maxlength="1200" required></textarea></label>
-      <button class="boton">Continuar en GitHub</button><p class="nota">Se envía desde GitHub, con una cuenta gratuita, y tu usuario será público. La revisamos antes de mostrarla aquí.</p>
-    </form></section>
+  <section id="resenas"><h2>Reseñas</h2>
+    <div class="opinion">
+      <div class="nota-media" id="nota-media"><p class="cifra" id="media-cifra">Sin nota todavía</p><p class="estrellas" id="media-estrellas" aria-hidden="true">☆☆☆☆☆</p><p class="nota" id="media-total">Prueba la demo y deja la primera reseña.</p><ul class="barras" id="media-barras" hidden></ul></div>
+      <form id="form-resena"><h3>¿Ya la jugaste? Cuéntanos</h3>
+        <fieldset class="pon-estrellas"><legend>Tu nota</legend><label><input type="radio" name="nota" value="1" required><span>1 estrella</span></label><label><input type="radio" name="nota" value="2"><span>2 estrellas</span></label><label><input type="radio" name="nota" value="3"><span>3 estrellas</span></label><label><input type="radio" name="nota" value="4"><span>4 estrellas</span></label><label><input type="radio" name="nota" value="5"><span>5 estrellas</span></label></fieldset>
+        <label>Tu nombre o apodo<input name="nombre" maxlength="40" required autocomplete="off"></label>
+        <label>Qué te gustó y qué le falta<textarea name="texto" rows="4" maxlength="1200" required></textarea></label>
+        <input class="trampa" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="boton" id="enviar-resena">Enviar reseña</button><p class="nota" id="aviso-resena" role="status"></p>
+      </form>
+    </div>
+    <div id="lista-resenas"></div></section>
 </main>
 <footer><p><strong>Carga Gris</strong> es un juego independiente en desarrollo. Los personajes, las islas y las historias son ficción.</p>
 <p>En la portada: camisa de Elvaerwyn (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY</a>) y vaqueros de punkduck (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>), modificados. Texturas y cielo de Poly Haven (CC0). <a href="creditos.html">Créditos de los modelos del juego y del tráiler</a>.</p></footer>

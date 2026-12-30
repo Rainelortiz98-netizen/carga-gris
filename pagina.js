@@ -18,17 +18,34 @@ const C = DATOS.completo; $("precio").textContent = C.precio; $("precio-nota").t
 if (/^https:\/\//.test(C.enlace)) { const b = $("compra-boton"); b.href = C.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = "Comprar el juego"; $("compra-nota").textContent = "Pago seguro en la tienda. Nosotros no vemos los datos de tu tarjeta."; }
 else $("compra-nota").textContent = "Todavía no está a la venta. Seguimos metiéndole cosas. Mientras tanto, la demo es gratis.";
 
-// Reseñas: solo las que tienen la etiqueta "publicada". Se escriben como texto, nunca como código.
+// Reseñas: solo las reales y aprobadas. Se escriben como texto, nunca como código.
+const estrellas = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+const pintaResenas = (lista) => {
+  if (!lista.length) return;
+  const n = lista.length, media = lista.reduce((s, r) => s + r.nota, 0) / n;
+  $("media-cifra").textContent = media.toFixed(1).replace(".", ",") + " de 5"; $("media-estrellas").textContent = estrellas(Math.round(media)); $("media-total").textContent = n === 1 ? "1 reseña" : n + " reseñas";
+  $("media-barras").hidden = false;
+  $("media-barras").replaceChildren(...[5, 4, 3, 2, 1].map((v) => { const c = lista.filter((r) => r.nota === v).length, li = crea("li"), b = crea("i"), f = crea("b"); f.style.width = (100 * c / n) + "%"; b.append(f); li.append(crea("span", "", v + " ★"), b, crea("span", "", String(c))); return li; }));
+  $("lista-resenas").replaceChildren(...lista.map((r) => { const a = crea("article", "resena"), e = crea("span", "", estrellas(r.nota)); e.setAttribute("role", "img"); e.setAttribute("aria-label", r.nota + " de 5 estrellas"); a.append(crea("b", "", r.nombre), e, crea("p", "", r.texto)); return a; }));
+};
+const propias = (DATOS.resenas || []).filter((r) => r.nombre && r.texto && Number.isInteger(r.nota) && r.nota >= 1 && r.nota <= 5);
+pintaResenas(propias);
 fetch("https://api.github.com/repos/" + DATOS.repositorio + "/issues?state=all&labels=publicada&per_page=50").then((r) => r.ok ? r.json() : []).then((l) => {
-  const buenas = l.filter((i) => !i.pull_request && i.body).map((i) => {
-    const m = i.body.replace(/\r/g, "").match(/^Nombre: (.*)\nNota: ([1-5])\/5\n+([\s\S]+)$/); if (!m) return null;
-    const a = crea("article", "resena"); a.append(crea("b", "", m[1]), crea("span", "", m[2] + " de 5"), crea("p", "", m[3].trim())); return a;
-  }).filter(Boolean);
-  if (buenas.length) $("lista-resenas").replaceChildren(...buenas);
+  const git = l.filter((i) => !i.pull_request && i.body).map((i) => { const m = i.body.replace(/\r/g, "").match(/^Nombre: (.*)\nNota: ([1-5])\/5\n+([\s\S]+)$/); return m && { nombre: m[1], nota: +m[2], texto: m[3].trim() }; }).filter(Boolean);
+  pintaResenas([...propias, ...git]);
 }).catch(() => {});
 
-$("form-resena").addEventListener("submit", (e) => {
-  e.preventDefault(); const d = new FormData(e.target);
-  const cuerpo = "Nombre: " + d.get("nombre").trim() + "\nNota: " + d.get("nota") + "/5\n\n" + d.get("texto").trim();
-  window.open("https://github.com/" + DATOS.repositorio + "/issues/new?title=" + encodeURIComponent("Reseña de " + d.get("nombre").trim()) + "&body=" + encodeURIComponent(cuerpo), "_blank", "noopener");
+const porCorreo = /^[\w-]{16,}$/.test(DATOS.formulario || "");
+$("aviso-resena").textContent = porCorreo ? "La leemos antes de mostrarla aquí. Publicamos las buenas y las malas, menos insultos y spam." : "Por ahora se envía desde GitHub, con una cuenta gratuita, y tu usuario será público. Publicamos las buenas y las malas, menos insultos y spam.";
+$("form-resena").addEventListener("submit", async (e) => {
+  e.preventDefault(); const f = e.target, d = new FormData(f), boton = $("enviar-resena"), aviso = $("aviso-resena"); if (d.get("_honey")) return;
+  const nombre = d.get("nombre").trim(), nota = d.get("nota"), texto = d.get("texto").trim();
+  if (!porCorreo) { window.open("https://github.com/" + DATOS.repositorio + "/issues/new?title=" + encodeURIComponent("Reseña de " + nombre) + "&body=" + encodeURIComponent("Nombre: " + nombre + "\nNota: " + nota + "/5\n\n" + texto), "_blank", "noopener"); return; }
+  boton.disabled = true; aviso.textContent = "Enviando...";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + DATOS.formulario, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "Reseña de Carga Gris: " + nota + "/5", Nombre: nombre, Nota: nota + "/5", Texto: texto }) });
+    const o = await r.json(); if (!r.ok || String(o.success) !== "true") throw 0;
+    f.reset(); aviso.textContent = "¡Gracias! Nos llegó. La leemos y la subimos.";
+  } catch { aviso.textContent = "No se pudo enviar. Tu texto sigue aquí: prueba otra vez en un momento."; }
+  boton.disabled = false;
 });
