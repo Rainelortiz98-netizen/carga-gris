@@ -16,17 +16,17 @@
 </head>
 <body>
 <header>
-  <nav aria-label="Secciones"><a href="#juego">El juego</a><a href="#trailers">Tráilers</a><a href="#demo">Demo</a><a href="#resenas">Reseñas</a></nav>
+  <nav aria-label="Secciones"><a href="#juego">El juego</a><a href="#trailers">Tráilers</a><a href="#demo">Jugar</a><a href="#resenas">Reseñas</a></nav>
   <img class="portada" src="img/portada.jpg" width="2560" height="1440" fetchpriority="high" alt="Carga Gris. Dos amigos de espaldas, abrazados por los hombros, miran el atardecer junto a su avioneta oxidada">
   <div class="entrada">
     <h1><span>Carga Gris</span> Dos amigos, una avioneta oxidada y un mar lleno de islas.</h1>
     <p>Un juego de mundo abierto para PC. Juégalo solo o con un amigo online.</p>
-    <div class="botones"><a class="boton" href="#demo">Descargar la demo</a><a class="boton otro" href="#trailers">Ver los tráilers</a></div>
+    <div class="botones"><a class="boton" href="#demo">Jugar gratis</a><a class="boton otro" href="#trailers">Ver los tráilers</a></div>
   </div>
 </header>
 <main>
   <section id="juego">
-    <div class="escena"><img src="img/isla.jpg" width="1600" height="900" loading="lazy" alt="La avioneta vista desde atrás, volando hacia una isla con montañas">
+    <div class="escena"><img src="img/isla09.jpg" width="1600" height="900" loading="lazy" alt="La avioneta volando junto a la costa de una isla con montañas y agua turquesa">
       <div><h2>Llega la carga, despega el avión</h2><p>Aceptas un encargo en el hangar, subes los paquetes grises a bordo y buscas la isla en el horizonte. Nadie te dice qué llevan. Cobras al entregar el último.</p></div></div>
     <div class="escena vuelta"><img src="img/cabina.jpg" width="1600" height="900" loading="lazy" alt="Cabina de la avioneta con sus relojes y una isla delante">
       <div><h2>Un avión que se pilota de verdad</h2><p>Los relojes de la cabina funcionan. Si tiras demasiado del morro, entras en pérdida. Si aterrizas mal, toca sacar el martillo y repararlo en la pista. Con el dinero puedes comprar otras avionetas y helicópteros.</p></div></div>
@@ -34,14 +34,20 @@
       <div><h2>23 historias con nombre y cara</h2><p>Anselmo ha perdido su carga en el mar. La doctora Nerea necesita que voléis de noche y sin que os vea el radar. Cada historia tiene su escena al empezar y al terminar, con voces en español y en inglés.</p></div></div>
     <div class="escena vuelta"><img src="img/playa.jpg" width="1600" height="900" loading="lazy" alt="Playa con rocas y palmeras vista en primera persona">
       <div><h2>No todas las islas os esperan contentas</h2><p>En algunas hay gente armada guardando la pista. Cúbrete, usa lo que dejen caer y vuelve al avión antes de que lleguen más.</p></div></div>
-    <div class="tira"><img src="img/vuelo.jpg" width="1280" height="564" loading="lazy" alt="La avioneta amarilla sobre el mar"><img src="img/viraje.jpg" width="1600" height="900" loading="lazy" alt="La avioneta en un giro cerrado sobre la costa"><img src="img/buceo.jpg" width="1600" height="900" loading="lazy" alt="Un personaje buceando"></div>
+    <div class="tira"><img src="img/montanas.jpg" width="1600" height="900" loading="lazy" alt="Isla con montañas de roca y selva"><img src="img/tormenta.jpg" width="1600" height="900" loading="lazy" alt="La avioneta volando bajo la lluvia"><img src="img/paquetes.jpg" width="1600" height="900" loading="lazy" alt="Paquetes de carga atados con cuerda y una etiqueta de Carga Gris"></div>
   </section>
 
   <section id="trailers"><h2>Tráilers</h2><div id="lista-trailers"><p class="vacio">El primer tráiler se publicará aquí.</p></div></section>
 
-  <section id="demo"><div class="demo">
-    <div><h2>Demo para Windows</h2><p id="demo-texto">La demo gratuita es la versión 0.4: la base y dos islas, tres historias, dos avionetas, la pistola y el AK-47, solo o con un amigo. El juego completo, desde la versión 0.5, será de pago.</p><a id="demo-boton" class="boton apagado" aria-disabled="true">Demo: muy pronto</a><p id="demo-nota" class="nota"></p></div>
-    <dl><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd><dt>Gráfica</dt><dd>Compatible con DirectX 12. Probado en una GTX 1660 Super</dd><dt>Jugadores</dt><dd>Uno, o dos online con Steam abierto</dd><dt>Idiomas</dt><dd>Español e inglés</dd><dt>Contenido</dt><dd>Violencia con armas y contrabando. Para adultos</dd></dl>
+  <section id="demo"><h2>Elige tu versión</h2><div class="versiones">
+    <article class="version"><h3>Demo</h3><p class="precio">Gratis</p>
+      <ul><li>La base y dos islas</li><li>Tres historias con voces</li><li>Dos avionetas</li><li>La pistola y el AK-47</li><li>Solo o con un amigo online</li></ul>
+      <a id="demo-boton" class="boton otro apagado" aria-disabled="true">Demo: muy pronto</a><p id="demo-nota" class="nota"></p></article>
+    <article class="version completa"><h3>Juego completo</h3><p class="precio" id="precio"></p><p class="nota" id="precio-nota"></p>
+      <ul><li>Todo el archipiélago, con montañas, selva y tormentas</li><li>Las 23 historias</li><li>Avionetas, helicópteros, carros y lanchas</li><li>Más armas, tiendas y ropa para tu personaje</li><li>Hombre o mujer, solo o con un amigo online</li></ul>
+      <a id="compra-boton" class="boton apagado" aria-disabled="true">A la venta muy pronto</a><p class="nota" id="compra-nota"></p></article></div>
+    <div class="demo requisitos"><h2>Qué necesitas</h2>
+    <dl><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd><dt>Gráfica</dt><dd>Compatible con DirectX 12. La demo se probó en una GTX 1660 Super</dd><dt>Jugadores</dt><dd>Uno, o dos online con Steam abierto</dd><dt>Idiomas</dt><dd>Español e inglés</dd><dt>Contenido</dt><dd>Violencia con armas y contrabando. Para adultos</dd></dl>
   </div></section>
 
   <section id="resenas"><h2>Reseñas</h2><div id="lista-resenas"><p class="vacio">Todavía no hay reseñas. La tuya puede ser la primera.</p></div>

@@ -10,9 +10,13 @@ if (videos.length) $("lista-trailers").replaceChildren(...videos.map((t) => {
 }));
 
 if (/^https:\/\//.test(DATOS.demo.enlace)) {
-  const b = $("demo-boton"); b.href = DATOS.demo.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = "Descargar la demo";
+  const b = $("demo-boton"); b.href = DATOS.demo.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = "Jugar gratis";
   $("demo-nota").textContent = "Versión " + DATOS.demo.version + (DATOS.demo.peso ? ", " + DATOS.demo.peso : "") + ". Extrae el ZIP entero antes de abrir CenizaCero.exe. Windows puede avisar de que no reconoce la aplicación, porque no está firmada.";
 }
+
+const C = DATOS.completo; $("precio").textContent = C.precio; $("precio-nota").textContent = C.nota;
+if (/^https:\/\//.test(C.enlace)) { const b = $("compra-boton"); b.href = C.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = "Comprar el juego"; $("compra-nota").textContent = "Pago seguro en la tienda. Nosotros no vemos los datos de tu tarjeta."; }
+else $("compra-nota").textContent = "Todavía no se puede comprar. Mientras tanto, la demo es gratis.";
 
 // Reseñas: solo las que tienen la etiqueta "publicada". Se escriben como texto, nunca como código.
 fetch("https://api.github.com/repos/" + DATOS.repositorio + "/issues?state=all&labels=publicada&per_page=50").then((r) => r.ok ? r.json() : []).then((l) => {
