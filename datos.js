@@ -13,7 +13,7 @@ const DATOS = {
   demo: { version: "0.12", enlace: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.12/CargaGris_Demo_0.12_parte1.zip", enlace2: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.12/CargaGris_Demo_0.12_parte2.zip", peso: "3,7 GB en total" },
 
   // JUEGO COMPLETO: precio y enlace de la tienda. Sin enlace, el botón dice "Próximamente".
-  completo: { precio: "$14.99", nota: "Próximamente. Precio de lanzamiento, en dólares", enlace: "" },
+  completo: { precio: "$9.99", nota: "Próximamente. Precio de lanzamiento, en dólares", enlace: "" },
 
   // RESEÑAS REALES ya aprobadas, buenas y malas. Una por línea, sin cambiar lo que escribió la persona:
   // { nombre: "Apodo", nota: 4, texto: "Lo que escribió", fecha: "2027-01-05" },
