@@ -10,7 +10,7 @@ const DATOS = {
   ],
 
   // DEMO: el enlace de descarga del ZIP y lo que pesa.
-  demo: { version: "0.12", enlace: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.12/CargaGris_Demo_0.12_parte1.zip", enlace2: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.12/CargaGris_Demo_0.12_parte2.zip", peso: "3,7 GB en total" },
+  demo: { version: "0.14", enlace: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.14/CargaGris_Demo_0.14_parte1.zip", enlace2: "https://github.com/Rainelortiz98-netizen/carga-gris/releases/download/demo-0.14/CargaGris_Demo_0.14_parte2.zip", peso: "3,8 GB en total" },
 
   // JUEGO COMPLETO: precio y enlace de la tienda. Sin enlace, el botón dice "Próximamente".
   completo: { precio: "$9.99", nota: "Próximamente. Precio de lanzamiento, en dólares", enlace: "" },
