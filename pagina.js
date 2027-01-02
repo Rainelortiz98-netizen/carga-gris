@@ -10,8 +10,9 @@ if (videos.length) $("lista-trailers").replaceChildren(...videos.map((t) => {
 }));
 
 if (/^https:\/\//.test(DATOS.demo.enlace)) {
-  const b = $("demo-boton"); b.href = DATOS.demo.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = "Jugar gratis";
-  $("demo-nota").textContent = "Versión " + DATOS.demo.version + (DATOS.demo.peso ? ", " + DATOS.demo.peso : "") + ". Extrae el ZIP entero antes de abrir CenizaCero.exe. Windows puede avisar de que no reconoce la aplicación, porque no está firmada.";
+  const b = $("demo-boton"); b.href = DATOS.demo.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = DATOS.demo.enlace2 ? "Bajar parte 1" : "Jugar gratis";
+  if (DATOS.demo.enlace2) { const c = $("demo-boton2"); c.href = DATOS.demo.enlace2; c.hidden = false; c.textContent = "Bajar parte 2"; }
+  $("demo-nota").textContent = "Versión " + DATOS.demo.version + (DATOS.demo.peso ? ", " + DATOS.demo.peso : "") + ". Baja las dos partes y extráelas en la misma carpeta; después abre CenizaCero.exe. Windows puede avisar de que no reconoce la aplicación, porque no está firmada.";
 }
 
 const C = DATOS.completo; $("precio").textContent = C.precio; $("precio-nota").textContent = C.nota;
