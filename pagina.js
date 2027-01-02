@@ -9,7 +9,11 @@ if (videos.length) $("lista-trailers").replaceChildren(...videos.map((t) => {
   caja.append(v, crea("h3", "", t.titulo)); return caja;
 }));
 
-if (/^https:\/\//.test(DATOS.demo.enlace)) {
+if (DATOS.demo.launcher) {
+  const b = $("demo-boton"); b.href = DATOS.demo.launcher; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.setAttribute("download", ""); b.textContent = "Bajar la demo";
+  const n = $("demo-nota"); n.textContent = "Es un solo archivo pequeño: ábrelo y él baja el juego (versión " + DATOS.demo.version + "), lo actualiza solo y lo abre. Windows puede avisar de que no lo reconoce, porque no está firmado: pulsa Más información y Ejecutar de todas formas. Si prefieres los ZIP: ";
+  [[DATOS.demo.enlace, "parte 1"], [DATOS.demo.enlace2, "parte 2"]].forEach(([u, t], i) => { if (!u) return; if (i) n.append(" y "); const a = document.createElement("a"); a.href = u; a.textContent = t; n.append(a); }); n.append(".");
+} else if (/^https:\/\//.test(DATOS.demo.enlace)) {
   const b = $("demo-boton"); b.href = DATOS.demo.enlace; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.textContent = DATOS.demo.enlace2 ? "Bajar parte 1" : "Jugar gratis";
   if (DATOS.demo.enlace2) { const c = $("demo-boton2"); c.href = DATOS.demo.enlace2; c.hidden = false; c.textContent = "Bajar parte 2"; }
   $("demo-nota").textContent = "Versión " + DATOS.demo.version + (DATOS.demo.peso ? ", " + DATOS.demo.peso : "") + ". Baja las dos partes y extráelas en la misma carpeta; después abre CenizaCero.exe. Windows puede avisar de que no reconoce la aplicación, porque no está firmada.";
