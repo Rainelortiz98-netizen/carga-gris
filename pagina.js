@@ -10,7 +10,7 @@ if (videos.length) $("lista-trailers").replaceChildren(...videos.map((t) => {
 }));
 
 if (DATOS.demo.launcher) {
-  const b = $("demo-boton"); b.href = DATOS.demo.launcher; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.setAttribute("download", ""); b.textContent = "Bajar la demo";
+  const b = $("demo-boton"); b.href = DATOS.demo.launcher; b.classList.remove("apagado"); b.removeAttribute("aria-disabled"); b.setAttribute("download", ""); b.textContent = "Bajar la demo"; $("demo-boton2").style.display = "none";
   const n = $("demo-nota"); n.textContent = "Es un solo archivo pequeño: ábrelo y él baja el juego (versión " + DATOS.demo.version + "), lo actualiza solo y lo abre. Windows puede avisar de que no lo reconoce, porque no está firmado: pulsa Más información y Ejecutar de todas formas. Si prefieres los ZIP: ";
   [[DATOS.demo.enlace, "parte 1"], [DATOS.demo.enlace2, "parte 2"]].forEach(([u, t], i) => { if (!u) return; if (i) n.append(" y "); const a = document.createElement("a"); a.href = u; a.textContent = t; n.append(a); }); n.append(".");
 } else if (/^https:\/\//.test(DATOS.demo.enlace)) {
